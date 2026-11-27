@@ -1,0 +1,26 @@
+﻿@using System.Globalization
+@using GridComponent.Components.RecipeGrid.Entities
+@using GridComponent.Components.RecipeGrid.States
+@using static GridComponent.Components.Pages.RecipePage
+
+@typeparam TIngredient
+
+<CascadingValue Value="this">
+    @ChildContent
+
+
+<div role="table" class="recipe" style="@($"--recipe-columns: {Columns.Count}")">
+
+    @if (Columns.Count > 0)
+    {
+        <RecipeHeader TIngredient="TIngredient"/>
+    }
+
+
+    @foreach (TIngredient ingr in Data)
+    {
+        <RecipeRow TIngredient="TIngredient" IngredientItem="ingr" ProgressPercentage="GetProgress(ingr)"/>
+    }
+</div>
+</CascadingValue>
+

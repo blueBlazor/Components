@@ -1,0 +1,47 @@
+﻿@page "/stepper"
+@using GridComponent.Components.StepperProgress
+@using GridComponent.Components.StepperProgress.Entities
+<h3>StepperPage</h3>
+<Stepper TStep="ProductionStep"  AutomaticControl="true">
+    @foreach (ProductionStep s in ProductionSteps)
+    {
+        <StepperStep TStep="ProductionStep" BackgroundColor="@s.BackgroundColor" CurrentValue="@s.CurrentValue" Icon="@s.Icon" GoalValue="s.GoalValue" Titel="@s.Name" Unit="@s.Unit" />
+    }
+    <LastStep TStep="ProductionStep" BackgroundColor="#ffff00"/>
+</Stepper>
+
+@code {
+    private List<ProductionStep> ProductionSteps = new()
+{
+    new ProductionStep
+    {
+        Name = "Temperatuur verhogen",
+        CurrentValue = 45,
+        GoalValue = 80,
+        Unit = "°C",
+        Icon = "🌡️",
+        BackgroundColor = "#447722"
+    },
+
+    new ProductionStep
+    {
+        Name = "Gewicht bereiken",
+        CurrentValue = 250,
+        GoalValue = 500,
+        Unit = "g",
+        Icon = "⚖️",
+        BackgroundColor = "#2266AA"
+    },
+
+    new ProductionStep
+    {
+        Name = "Proces laten lopen",
+        CurrentValue = 30,
+        GoalValue = 60,
+        Unit = "sec",
+        Icon = "⏱️",
+        BackgroundColor = "#AA7722",
+        IsLast = true
+    }
+};
+}

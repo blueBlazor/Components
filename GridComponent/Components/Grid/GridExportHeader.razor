@@ -1,0 +1,40 @@
+﻿@using GridComponent.Components.ButtonComp
+@using GridComponent.Components.ButtonComp.Models
+@typeparam TItem
+
+
+    <div>
+        @if (ParentGrid.OnExcelExportClick.HasDelegate)
+        {
+          @*   <button @onclick="OnClickExportExcel">
+                <span class="col-2 icon i-excel"></span>
+                <span class="col-10">Excel</span>
+            </button> *@
+            <Button Text="Excel"Icon="i-excel" Type="ButtonType.Success"Shape="ButtonShape.Pill" OnClick="OnClickExportExcel" />
+        }
+
+        @if (ParentGrid.OnPdfExportClick.HasDelegate)
+        {
+           @*  <button @onclick="OnClickExportPdf">
+                <span class="col-2 icon i-pdf"></span>
+                <span class="col-10">Pdf</span>
+            </button> *@
+            <Button Text="Pdf" Icon="i-pdf" Type="ButtonType.Danger" Shape="ButtonShape.Pill" OnClick="OnClickExportPdf" />
+        }
+    </div>
+
+
+@code {
+    [CascadingParameter]
+    public Grid<TItem> ParentGrid { get; set; } = default!;
+
+    private async Task OnClickExportExcel()
+    {
+        await ParentGrid.OnExcelExportClick.InvokeAsync(ParentGrid.VisibleData);
+    }
+
+    private async Task OnClickExportPdf()
+    {
+        await ParentGrid.OnPdfExportClick.InvokeAsync(ParentGrid.VisibleData);
+    }
+}

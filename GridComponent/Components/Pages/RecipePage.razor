@@ -1,0 +1,44 @@
+﻿@page "/recipe"
+
+@using GridComponent.Components.RecipeGrid.Entities
+@using GridComponent.Components.RecipeGrid
+
+
+@attribute [StreamRendering]
+
+@if(Pancakes == null)
+{
+    <p><em>is loading ...</em></p>
+}
+else
+{
+    <RecipeGrid TIngredient="Ingredient"
+            Data="Pancakes.Ingredients">
+    
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Ingredient"
+                      Field="x => x.Name" />
+    
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Actual"
+                      Field="x => x.ActualAmount" />
+    
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Overshoot"
+                      Field="x => x.OvershootAmount" />
+
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Setpoint"
+                      Field="x => x.SetpointAmount" />
+
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Unit"
+                      Field="x => x.Unit" />
+
+        <RecipeColumn TIngredient="Ingredient"
+                      Title="Status"
+                      Field="x => x.Status" />
+    </RecipeGrid>
+
+}
+

@@ -1,0 +1,24 @@
+﻿@typeparam TItem
+
+<td class="grid-cell"
+    style="width:@Column.Width"
+    @onclick="Click"
+    @onclick:stopPropagation="true">
+
+    @if (ParentGrid.EditingService.IsEditing(ParentGrid.State, Item, Column.PropertyName))
+    {
+        <GridEditCell TItem="TItem" Item="Item" Column="Column" />
+    }
+    else if (Column.Template != null)
+    {
+        @Column.Template(Item)
+    }
+    else
+    {
+
+      @RenderValue()
+
+    }
+
+</td>
+

@@ -1,0 +1,688 @@
+﻿/* =========================================================
+   HOUSE.CSS
+   Complete Design System
+   ========================================================= */
+
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
+:root {
+    /* =====================================================
+       TYPOGRAPHY
+       ===================================================== */
+
+    --font-family: "Segoe UI", "Inter", sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+    --font-size-xxl: 2.5rem;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    --line-height: 1.6;
+    /* =====================================================
+       SPACING
+       ===================================================== */
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    /* =====================================================
+       BORDER RADIUS
+       ===================================================== */
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-round: 999px;
+    /* =====================================================
+       SHADOWS
+       ===================================================== */
+
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 6px 18px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+    /* =====================================================
+       TRANSITIONS
+       ===================================================== */
+
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s ease;
+    /* =====================================================
+       MAIN COLORS
+       ===================================================== */
+
+    --color-bg: #f4f4f4;
+    --color-surface: #ffffff;
+    --color-text: #4b5563;
+    --color-text-light: #6b7280;
+    --color-border: #d6d6d6;
+    --color-border-strong: #c4c4c4;
+    /* =====================================================
+       BRAND COLORS
+       ===================================================== */
+
+
+    --color-primary: #4f94b8;
+    --color-primary-hover: #3f7f9f;
+    --color-primary-soft: #dcecf5;
+    --color-secondary: #e59b07;
+    --color-secondary-hover: #ca8500;
+    --color-secondary-soft: #fff3d6;
+    --color-tertiary: #5d4ecb;
+    --color-tertiary-hover: #493ab5;
+    --color-tertiary-soft: #ece9ff;
+    /* =====================================================
+       STATUS COLORS
+       ===================================================== */
+    /* SUCCESS */
+
+    --color-success: #2f855a;
+    --color-success-bg: #e6f7ee;
+    --color-success-border: #8fd1ac;
+    /* FAIL */
+
+    --color-fail: #c53030;
+    --color-fail-bg: #fdecec;
+    --color-fail-border: #f3a8a8;
+    /* WARNING */
+
+    --color-warning: #d69e2e;
+    --color-warning-bg: #fff7df;
+    --color-warning-border: #f1cf78;
+    /* INFO */
+
+    --color-info: #2b5c88;
+    --color-info-bg: #e4f0fa;
+    --color-info-border: #9fc3e4;
+    /* DEFINITION */
+
+    --color-definition: #6f55d8;
+    --color-definition-bg: #f0ecff;
+    --color-definition-border: #b8a8ff;
+    /* =====================================================
+       LINKS & MARKERS
+       ===================================================== */
+
+    --color-link: #4f94b8;
+    --color-link-hover: #2e6d8d;
+    --color-marker: #e59b07;
+    /* =====================================================
+       GRID COLORS
+       ===================================================== */
+
+    --grid-even-line: rgba(79,148,184,0.08);
+    --grid-uneven-line: rgba(229,155,7,0.08);
+    --table-header-color: #ffffff;
+    --table-header-bg: var(--color-primary); /*#f3f4f6*/
+    --table-row-hover: #f9fafb;
+    /* =====================================================
+       COMPONENT COLORS
+       ===================================================== */
+
+    --navbar-bg: rgba(255,255,255,0.92);
+    --sidebar-bg: var(--color-primary);
+    --card-bg: #ffffff;
+    --modal-bg: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #d1d5db;
+    --input-focus: #4f94b8;
+    --selection-bg: #cfe5f3;
+    --selection-text: #1f2937;
+    /* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+    --form-bg: var(--input-bg);
+    --form-text: var(--color-text);
+    --form-placeholder: var(--color-text-light);
+    --form-border: var(--input-border);
+    --form-border-focus: var(--input-focus);
+    --form-radius: var(--radius-md);
+    --form-padding-y: 0.8rem;
+    --form-padding-x: 1rem;
+    --form-shadow: var(--shadow-sm);
+    --form-shadow-focus: 0 0 0 4px rgba(79,148,184,0.15);
+    --form-label-color: var(--color-text-light);
+    --form-label-focus: var(--color-primary);
+    --form-disabled-bg: rgba(0,0,0,0.03);
+    --form-disabled-text: var(--color-text-light);
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+body.dark {
+    --color-bg: #1d2430;
+    --color-surface: #283241;
+    --color-text: #e5e7eb;
+    --color-text-light: #cbd5e1;
+    --color-border: #3b4757;
+    --color-border-strong: #546173;
+    --color-primary: #5fa8cf;
+    --color-primary-hover: #78b8db;
+    --color-primary-soft: rgba(95,168,207,0.15);
+    --color-secondary: #f0ab21;
+    --color-secondary-hover: #ffc247;
+    --color-secondary-soft: rgba(240,171,33,0.15);
+    --color-tertiary: #8f7cff;
+    --color-tertiary-hover: #a594ff;
+    --color-tertiary-soft: rgba(143,124,255,0.15);
+    --color-success: #68d391;
+    --color-success-bg: rgba(104,211,145,0.12);
+    --color-success-border: rgba(104,211,145,0.4);
+    --color-fail: #fc8181;
+    --color-fail-bg: rgba(252,129,129,0.12);
+    --color-fail-border: rgba(252,129,129,0.4);
+    --color-warning: #f6d365;
+    --color-warning-bg: rgba(246,211,101,0.12);
+    --color-warning-border: rgba(246,211,101,0.4);
+    --color-info: #7fb7e6;
+    --color-info-bg: rgba(127,183,230,0.12);
+    --color-info-border: rgba(127,183,230,0.4);
+    --color-definition: #b197ff;
+    --color-definition-bg: rgba(177,151,255,0.12);
+    --color-definition-border: rgba(177,151,255,0.4);
+    --color-link: #7bc0e3;
+    --color-link-hover: #9ad7f5;
+    --color-marker: #f0ab21;
+    --grid-even-line: rgba(255,255,255,0.04);
+    --grid-uneven-line: rgba(255,255,255,0.08);
+    --navbar-bg: rgba(40,50,65,0.92);
+    --sidebar-bg: #32485a;
+    --card-bg: #283241;
+    --modal-bg: #283241;
+    --input-bg: #1f2937;
+    --input-border: #475569;
+    --input-focus: #5fa8cf;
+    --table-header-bg: #334155;
+    --table-row-hover: #374151;
+    --selection-bg: #3b82f6;
+    --selection-text: #ffffff;
+    --form-shadow-focus: 0 0 0 4px rgba(95,168,207,0.2);
+    --form-disabled-bg: rgba(255,255,255,0.05);
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: background var(--transition-normal), color var(--transition-normal);
+}
+
+/* =========================================================
+   TEXT SELECTION
+   ========================================================= */
+
+::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+}
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-tertiary);
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    color: var(--color-tertiary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.highlight {
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a {
+    color: var(--color-link);
+    transition: color var(--transition-fast);
+}
+
+    a:hover {
+        color: var(--color-link-hover);
+    }
+
+::marker {
+    color: var(--color-marker);
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+/*nav {
+    background: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}*/
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+}
+
+    .sidebar h3 {
+        color: white;
+        border-bottom: 2px solid var(--color-secondary);
+        padding-bottom: 0.5rem;
+    }
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    border: none;
+    cursor: pointer;
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: all var(--transition-normal);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--color-primary-hover);
+    }
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background: var(--color-secondary-hover);
+    }
+
+.btn-tertiary {
+    background: var(--color-tertiary);
+    color: white;
+}
+
+    .btn-tertiary:hover {
+        background: var(--color-tertiary-hover);
+    }
+
+/* =========================================================
+   STATUS CLASSES
+   ========================================================= */
+
+.success,
+.fail,
+.warning,
+.info,
+.definition {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    border-left-width: 5px;
+    border-left-style: solid;
+}
+
+.success {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    border-left-color: var(--color-success);
+}
+
+.fail {
+    background: var(--color-fail-bg);
+    color: var(--color-fail);
+    border-left-color: var(--color-fail);
+}
+
+.warning {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+    border-left-color: var(--color-warning);
+}
+
+.info {
+    background: var(--color-info-bg);
+    color: var(--color-info);
+    border-left-color: var(--color-info);
+}
+
+.definition {
+    background: var(--color-definition-bg);
+    color: var(--color-definition);
+    border-left-color: var(--color-definition);
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--color-text);
+    transition: all var(--transition-normal);
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: var(--input-focus);
+        box-shadow: 0 0 0 4px rgba(79,148,184,0.15);
+    }
+
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-round);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.badge-primary {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.badge-secondary {
+    background: var(--color-secondary-soft);
+    color: var(--color-secondary);
+}
+
+.badge-tertiary {
+    background: var(--color-tertiary-soft);
+    color: var(--color-tertiary);
+}
+
+/* =========================================================
+   GRID SYSTEM
+   ========================================================= */
+
+.grid {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* =========================================================
+   GRID LINE EFFECTS
+   ========================================================= */
+
+.grid-even-line {
+    background-image: linear-gradient( var(--grid-even-line) 1px, transparent 1px ), linear-gradient( 90deg, var(--grid-even-line) 1px, transparent 1px );
+    background-size: 40px 40px;
+}
+
+.grid-uneven-line {
+    background-image: linear-gradient( var(--grid-uneven-line) 2px, transparent 2px ), linear-gradient( 90deg, var(--grid-uneven-line) 2px, transparent 2px );
+    background-size: 60px 60px;
+}
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: var(--color-text-light);
+}
+
+.rounded {
+    border-radius: var(--radius-md);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* =========================================================
+   formfields
+   ========================================================= */
+.form-field {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+    .form-field input,
+    .form-field textarea {
+        width: 100%;
+        padding: var(--form-padding-y) var(--form-padding-x);
+        border-radius: var(--form-radius);
+        border: 1px solid var(--form-border);
+        background: var(--form-bg);
+        color: var(--form-text);
+        box-shadow: var(--form-shadow);
+        transition: all var(--transition-normal);
+    }
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder {
+            color: var(--form-placeholder);
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: var(--form-border-focus);
+            box-shadow: var(--form-shadow-focus);
+            outline: none;
+        }
+
+    /* label styling */
+    .form-field label {
+        color: var(--form-label-color);
+        font-weight: 500;
+    }
+
+/* floating label tweak (Bootstrap-compatible override) */
+.form-floating > label {
+    color: var(--form-label-color);
+}
+
+/* disabled state */
+.form-field input:disabled,
+.form-field textarea:disabled {
+    background: var(--form-disabled-bg);
+    color: var(--form-disabled-text);
+    cursor: not-allowed;
+}
+/* =========================================================
+   accordeon
+   ========================================================= */
+
+.accordion-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    padding: 12px;
+    background: #f3f4f6;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion-body {
+    padding: 12px;
+    background: white;
+}
+
+/* hide triangle icon */
+summary::-webkit-details-marker {
+    display: none;
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        padding: 2rem 1rem;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+
+    body {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,41 @@
+﻿@using GridComponent.Components.Grid.States
+@typeparam TItem
+
+<tr class="grid-header-row">
+
+    @foreach (var column in ParentGrid.Columns.Where(x => x.Visible))
+    {
+        <th style="width:@column.Width" draggable="@column.Groupable">
+
+            <div class="column-header">
+
+                <div class="column-title"
+                     @onclick="() => Click(column)"
+                     @ondragstart="() => StartDrag(column)">
+                    <span class="column-title-text">
+                        @(column.Title ?? column.PropertyName)
+                    </span>
+
+                    @if (ParentGrid.State.Sorts.FirstOrDefault(x => x.Field == column.PropertyName) is { } sort)
+                    {
+                        @if (sort.Direction == SortDirection.Ascending)
+                        {
+                            <span class="sort-icon">▲</span>
+                        }
+                        else if (sort.Direction == SortDirection.Descending)
+                        {
+                            <span class="sort-icon">▼</span>
+                        }
+                    }
+                </div>
+
+                <button class="filter-button">
+                    <span class="icon i-filter-list"></span>
+                </button>
+
+            </div>
+
+        </th>
+    }
+
+</tr>

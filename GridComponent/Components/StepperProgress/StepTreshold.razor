@@ -1,0 +1,19 @@
+﻿@typeparam TStep
+<div class="threshold"
+     style="left: @($"{StartPosition}%"); right: @($"{100 - EndPosition}%");">
+</div>
+@code {
+    [CascadingParameter]
+    public Stepper<TStep> ParentStepper { get; set; } = default!;
+    [Parameter]
+    public string BackgroundColor { get; set; } = "#993366";
+    [Parameter]
+    public decimal StartPosition { get; set; }
+    [Parameter]
+    public decimal EndPosition { get; set; }
+
+    public void CalculateLength()
+    {
+        
+    }
+}

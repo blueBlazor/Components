@@ -1,0 +1,19 @@
+﻿b.grid-group-header {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.grid-group-header td {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border-strong);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-primary);
+}
+
+.grid-group-header strong {
+    font-weight: var(--font-weight-bold);
+}
+
+.grid-group-header:hover {
+    background: var(--color-primary-soft);
+}

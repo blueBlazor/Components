@@ -1,0 +1,87 @@
+﻿@using System.Linq.Expressions
+@using GridComponent.Components.StepperProgress.Events
+
+@typeparam TStep
+
+<div class="shape" >
+    <div class="circle" style="background-color:@(BackgroundColor)">
+        <button class="button" style="background-color:@(DarkenColor(BackgroundColor,0.15))">
+            @Icon
+        </button>
+    </div>
+    @if(IsLast == false)
+    {
+        <div class="rectangle" style="background-color:@(BackgroundColor)"></div>
+        @foreach(var t in TresholdLists)
+        {
+            <StepTreshold TStep="TStep"/>
+        }
+    }
+</div>
+
+@code {
+    [CascadingParameter]
+    public Stepper<TStep> ParentStepper { get; set; } = default!;
+
+    [Parameter]
+    public Expression<Func<TStep, object>>? Field { get; set; } = default;
+
+    [Parameter]
+    public string Icon { get; set; }
+
+    [Parameter]
+    public string BackgroundColor { get; set; } = "#447722";
+
+    [Parameter]
+    public decimal CurrentValue { get; set; }
+
+    [Parameter]
+    public decimal GoalValue { get; set; }
+    [Parameter]
+    public string Titel { get; set; }
+    [Parameter]
+    public string Unit { get; set; }
+    [Parameter]
+    public bool? IsLast { get; set; } = false;
+
+
+    private List<StepTreshold<TStep>> TresholdLists = new();
+    private decimal ActualPercentage { get; set; }
+    private decimal GoalPercentage { get; set; }
+    private bool OpenModal { get; set; }
+    private bool IsActive { get; set; } 
+
+
+    private EventCallback<StepEvent<TStep>> OnClickStep { get; set; } // show details modal of stepperstep
+    private EventCallback<StepEvent<TStep>> OnHoverStep { get; set; } //show tooltip with "ActualValue/GoalValue"
+    private EventCallback OnClickIcon { get; set; } // if manual and not isactive --> activate, if active --> pause
+                                                    // automatic and not isactive --> paused at this stage, if active --> ...
+
+    private void OnConvertValueToPercentage()
+    {
+
+    }
+    private void GetTresholds()
+    {
+
+    }
+
+    private string DarkenColor(string hexColor, double amount)
+    {
+        hexColor = hexColor.TrimStart('#');
+
+        if (hexColor.Length != 6)
+            return "#000000";
+
+        int r = Convert.ToInt32(hexColor.Substring(0, 2), 16);
+        int g = Convert.ToInt32(hexColor.Substring(2, 2), 16);
+        int b = Convert.ToInt32(hexColor.Substring(4, 2), 16);
+
+        r = (int)(r * (1 - amount));
+        g = (int)(g * (1 - amount));
+        b = (int)(b * (1 - amount));
+
+        return $"#{r:X2}{g:X2}{b:X2}";
+    }
+   
+}

@@ -1,0 +1,175 @@
+﻿@using MediaComponents.Media
+@using Microsoft.JSInterop
+@using GridComponent.Components.Carousel
+@inject IJSRuntime JS
+
+<video @ref="_videoElement"
+       src="@Src"
+       width="@Width"
+       height="@Height"
+       poster="@Poster"
+       preload="@Preload"
+       class="@Class"
+       muted="@Muted"
+       loop="@Loop"
+       controls="@Controls"
+       playsinline="@PlaysInline"
+       @attributes="AdditionalAttributes">
+
+    @foreach (var source in Sources)
+    {
+        <source src="@source.Src"
+                media="@source.Media"
+                type="@source.Type" />
+    }
+
+    @FallbackText
+</video>
+
+@code {
+    private ElementReference _videoElement;
+    private bool _previousIsActive;
+
+    [CascadingParameter]
+    private CarouselSlide? ParentSlide { get; set; }
+
+    [Parameter]
+    public string? Src { get; set; }
+
+    [Parameter]
+    public string? Type { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<MediaSource> Sources { get; set; }
+        = Array.Empty<MediaSource>();
+
+    [Parameter]
+    public string? Poster { get; set; }
+
+    [Parameter]
+    public int? Width { get; set; }
+
+    [Parameter]
+    public int? Height { get; set; }
+
+    [Parameter]
+    public string Preload { get; set; } = "metadata";
+
+    [Parameter]
+    public bool Autoplay { get; set; }
+
+    [Parameter]
+    public bool Muted { get; set; }
+
+    [Parameter]
+    public bool Loop { get; set; }
+
+    [Parameter]
+    public bool Controls { get; set; }
+
+    [Parameter]
+    public bool PlaysInline { get; set; } = true;
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string FallbackText { get; set; }
+        = "Je browser ondersteunt geen video.";
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool IsInsideCarousel =>
+        ParentSlide is not null;
+
+    private bool IsActive =>
+        ParentSlide?.IsActive ?? Autoplay;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!IsInsideCarousel)
+        {
+            if (firstRender && Autoplay)
+            {
+                await Play();
+            }
+
+            return;
+        }
+
+        if (firstRender || IsActive != _previousIsActive)
+        {
+            _previousIsActive = IsActive;
+
+            if (IsActive)
+            {
+                await Play();
+            }
+            else
+            {
+                await Pause();
+            }
+        }
+    }
+
+    internal async Task Play()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.play",
+            _videoElement);
+    }
+
+    internal async Task Pause()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.pause",
+            _videoElement);
+    }
+
+    internal async Task Reset()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.reset",
+            _videoElement);
+    }
+}
+
+    @*
+        <Video
+    Src="/videos/hero-mobile.mp4"
+    Type="video/mp4"
+    Poster="/images/hero-mobile.webp"
+    Muted="true"
+    Loop="true"
+    PlaysInline="true"
+    Sources="new[]
+    {
+        new MediaSource
+        {
+            Src = "/videos/hero-tablet.mp4",
+            Media = "(min-width: 768px)",
+            Type = "video/mp4"
+        },
+        new MediaSource
+        {
+            Src = "/videos/hero-desktop.mp4",
+            Media = "(min-width: 1200px)",
+            Type = "video/mp4"
+        }
+    }" 
+    
+    ///////Meerdere formaten ////////
+    <Video
+    Src="/videos/hero.mp4"
+    Type="video/mp4"
+    Sources="new[]
+    {
+        new MediaSource
+        {
+            Src = "/videos/hero.webm",
+            Type = "video/webm"
+        }
+    }" />
+    />
+    *@

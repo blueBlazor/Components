@@ -1,0 +1,30 @@
+﻿.grid-edit-input {
+    width: 100%;
+    min-width: 0;
+    padding: var(--form-padding-y) var(--form-padding-x);
+    background: var(--form-bg);
+    color: var(--form-text);
+    border: 1px solid var(--form-border);
+    border-radius: var(--form-radius);
+    box-shadow: var(--form-shadow);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height);
+    transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+    .grid-edit-input::placeholder {
+        color: var(--form-placeholder);
+    }
+
+    .grid-edit-input:focus {
+        outline: none;
+        border-color: var(--form-border-focus);
+        box-shadow: var(--form-shadow-focus);
+    }
+
+    .grid-edit-input:disabled {
+        background: var(--form-disabled-bg);
+        color: var(--form-disabled-text);
+        cursor: not-allowed;
+    }

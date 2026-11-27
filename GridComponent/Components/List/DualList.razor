@@ -1,0 +1,123 @@
+﻿@* @typeparam TItem
+
+<div class="dual-list">
+
+    <!-- ========================================================= -->
+    <!-- LEFT LIST -->
+    <!-- ========================================================= -->
+
+    <div class="list-container">
+
+        <h4>Available</h4>
+
+        <div class="list-box"
+             @ondragover:preventDefault="true"
+             @ondrop="OnDropToLeft">
+
+            @for (var i = 0; i < LeftItems.Count; i++)
+            {
+                var index = i;
+                var item = LeftItems[index];
+
+                <div class="list-item @(IsLeftSelected(item) ? "selected" : "")"
+                     draggable="true"
+                     @onclick="@(e => OnLeftItemClick(index, e))"
+                     @ondragstart="() => OnDragStart(index, true)"
+                     @ondragend="OnDragEnd">
+
+                    @ItemText(item)
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- CONTROLS -->
+    <!-- ========================================================= -->
+
+    <div class="controls">
+
+        <!-- MOVE UP -->
+        <button type="button"
+                title="Move up"
+                disabled="@(!CanMoveUp)"
+                @onclick="MoveUp">
+
+            ↑
+
+        </button>
+
+
+        <!-- MOVE LEFT -->
+        <button type="button"
+                title="Move selected item(s) to the left"
+                disabled="@(!CanMoveLeft)"
+                @onclick="MoveLeft">
+
+            ←
+
+        </button>
+
+
+        <!-- MOVE RIGHT -->
+        <button type="button"
+                title="Move selected item(s) to the right"
+                disabled="@(!CanMoveRight)"
+                @onclick="MoveRight">
+
+            →
+
+        </button>
+
+
+        <!-- MOVE DOWN -->
+        <button type="button"
+                title="Move down"
+                disabled="@(!CanMoveDown)"
+                @onclick="MoveDown">
+
+            ↓
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- RIGHT LIST -->
+    <!-- ========================================================= -->
+
+    <div class="list-container">
+
+        <h4>Selected</h4>
+
+        <div class="list-box"
+             @ondragover:preventDefault="true"
+             @ondrop="OnDropToRight">
+
+            @for (var i = 0; i < RightItems.Count; i++)
+            {
+                var index = i;
+                var item = RightItems[index];
+
+                <div class="list-item @(IsRightSelected(item) ? "selected" : "")"
+                     draggable="true"
+                     @onclick="@(e => OnRightItemClick(index, e))"
+                     @ondragstart="() => OnDragStart(index, false)"
+                     @ondragend="OnDragEnd">
+
+                    @ItemText(item)
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+ *@

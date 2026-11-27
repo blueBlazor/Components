@@ -1,0 +1,63 @@
+﻿.dual-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.list-container {
+    display: flex;
+    flex-direction: column;
+}
+
+    .list-container h4 {
+        margin: 0 0 6px 0;
+    }
+
+.list-box {
+    width: 250px;
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    padding: 4px;
+}
+
+.list-item {
+    padding: 8px 10px;
+    margin-bottom: 2px;
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+}
+
+    .list-item:hover {
+        background: #eee;
+    }
+
+    .list-item.selected {
+        background: #0078d4;
+        color: white;
+    }
+
+    .list-item:active {
+        cursor: grabbing;
+    }
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .controls button {
+        width: 42px;
+        height: 36px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+        .controls button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }

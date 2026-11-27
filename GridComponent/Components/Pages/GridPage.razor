@@ -1,0 +1,41 @@
+﻿@page "/grid"
+@using GridComponent.Components.Grid
+@using GridComponent.Components.Grid.Events
+@using GridComponent.Components.Grid.Helper
+@using GridComponent.Components.Grid.Models
+
+@attribute [StreamRendering]
+@if(Customers == null)
+{
+    <p><em>is loading...</em></p>
+}
+else
+{
+
+    <Grid TItem="Customer"
+          Data="@Customers"
+          ShowFilterRow="true"
+          ShowGroupPanel="true"
+          EnableVirtualization="true"
+          MultiSort="true"
+          OnRowClick="OnRowClick"
+          OnCellClick="OnCellClick"
+          OnExcelExportClick="OnExcelClick"
+          OnPdfExportClick="OnPdfClick">
+
+        <GridColumn TItem="Customer" Field="@(x => x.Id)" Title="ID" />
+
+        <GridColumn TItem="Customer" Field="@(x => x.Name)" Title="Naam" Editable="true" />
+
+        <GridColumn TItem="Customer" Field="@(x => x.Country)" Title="Land" />
+
+        <GridColumn TItem="Customer" Field="@(x => x.Age)" Title="Leeftijd" Editable="true" />
+
+        <GridColumn TItem="Customer" Title="Action" Editable="false">
+            <Template>
+                <button> OPEN </button>
+                <button> CLOSE </button>
+            </Template>
+        </GridColumn>
+    </Grid>
+}

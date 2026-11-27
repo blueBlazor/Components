@@ -1,0 +1,69 @@
+﻿@implements IDisposable
+
+<CascadingValue Value="this" IsFixed="true">
+    <div class="carousel__item"
+         role="group"
+         aria-roledescription="slide"
+         aria-label="@($"{Index + 1} van {Total}")"
+         aria-hidden="@(!IsActive)">
+
+        @ChildContent
+
+    </div>
+</CascadingValue>
+
+@code {
+    [CascadingParameter]
+    private Carousel? Carousel { get; set; }
+
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = default!;
+
+    internal bool IsActive =>
+        Carousel?.Slides.IndexOf(this) == Carousel?.CurrentIndex;
+
+    internal int Index =>
+        Carousel?.Slides.IndexOf(this) ?? 0;
+
+    internal int Total =>
+        Carousel?.Slides.Count ?? 0;
+
+    protected override void OnInitialized()
+    {
+        Carousel?.Register(this);
+    }
+
+    public void Dispose()
+    {
+        Carousel?.Unregister(this);
+    }
+}
+
+@*
+    <Carousel>
+
+    <CarouselSlide>
+        <Image
+            Src="/images/showroom.webp"
+            Alt="Onze showroom" />
+    </CarouselSlide>
+
+    <CarouselSlide>
+        <Video
+            Src="/videos/showroom.mp4"
+            Poster="/images/showroom.webp"
+            Autoplay="true"
+            Muted="true"
+            Loop="true"
+            PlaysInline="true" />
+    </CarouselSlide>
+
+    <CarouselSlide>
+        <Audio
+            Src="/audio/showroom.mp3"
+            Controls="true"
+            Autoplay="true" />
+    </CarouselSlide>
+
+</Carousel>
+*@

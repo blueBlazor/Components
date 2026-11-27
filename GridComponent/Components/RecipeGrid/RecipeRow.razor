@@ -1,0 +1,96 @@
+﻿@using GridComponent.Components.RecipeGrid.Entities
+
+
+@typeparam TIngredient
+<details role="row" class="recipe-row" style="@($"--recipe-progress: {ProgressPercentage}%;")">
+
+    <summary role="rowheader" class="recipe-summary">
+
+        @for (var i = 0; i < ParentRecipe.Columns.Count; i++)
+        {
+            var column = ParentRecipe.Columns[i];
+
+            <div class="recipe-cell">
+
+                @if (i == 0)
+                {
+                    <span class="recipe-expand-icon"></span>
+                }
+
+                <span>
+                    @column.GetValue(IngredientItem)
+                </span>
+
+            </div>
+        }
+
+    </summary>
+
+
+    <div role="rowgroup" class="recipe-details">
+
+        <div class="recipe-description">
+
+            <strong>Beschrijving</strong>
+
+            <p>
+                @GetDescription(IngredientItem)
+            </p>
+
+        </div>
+
+
+        <div class="recipe-allergies">
+
+            <strong>Allergenen</strong>
+
+            @{
+                var allergies = GetAllergies(IngredientItem);
+            }
+
+            @if (allergies.Any())
+            {
+                <div class="allergy-list">
+
+                    @foreach (var allergy in allergies)
+                    {
+                        <div class="allergy">
+
+                            @if (!string.IsNullOrWhiteSpace(allergy.Icon))
+                            {
+                                <img src="@allergy.Icon"
+                                     alt="@allergy.Name"
+                                     class="allergy-icon" />
+                            }
+
+                            <div class="allergy-info">
+
+                                <span class="allergy-name">
+                                    @allergy.Name
+                                </span>
+
+                                <span class="allergy-type @(allergy.Containing ? "containing" : "traces")">
+                                    @(allergy.Containing ? "Bevat" : "Kan sporen bevatten")
+                                </span>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <span class="no-allergies">
+                    Geen allergenen
+                </span>
+            }
+
+        </div>
+
+    </div>
+
+</details>
+
+

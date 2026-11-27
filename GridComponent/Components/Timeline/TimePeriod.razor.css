@@ -1,0 +1,49 @@
+/* CSS for TimePeriod component */
+.shape {
+    position: relative;
+    width: 100%;
+    height: 100px;
+}
+
+.circle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 90px;
+    height: 90px;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.button {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    border-radius: 50%;
+    z-index: 2;
+}
+.button img{
+    position:relative;
+    border-radius:50%;
+    width:100%;
+    height:100%;
+}
+
+.rectangle {
+    position: absolute;
+    left: 80px;
+    right: 0;
+    top: 15px;
+    height: 60px;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-left: none;
+    background: white;
+    z-index: 3;
+}

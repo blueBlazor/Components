@@ -1,0 +1,67 @@
+﻿@using GridComponent.Components.Grid.Models
+@typeparam TItem
+
+<div class="grid-filter">
+
+    <div class="grid-filter-title">
+        @ColumnTitel
+    </div>
+
+    @switch (ColumnFilterType)
+    {
+        case GridColumnFilterType.Text:
+
+            <TextFilter TItem="TItem"
+                        Column="Column" />
+
+            break;
+
+        case GridColumnFilterType.Boolean:
+
+            <BooleanFilter TItem="TItem"
+                           Column="Column" />
+
+            break;
+
+        case GridColumnFilterType.Check:
+
+            <CheckFilter TItem="TItem"
+                         Column="Column"
+                         Options="Options" />
+
+            break;
+
+        case GridColumnFilterType.DateTime:
+
+            <DateTimeFilter TItem="TItem"
+                            Column="Column" />
+
+            break;
+
+        case GridColumnFilterType.Number:
+
+            <NumberFilter TItem="TItem"
+                          Column="Column" />
+
+            break;
+    }
+
+</div>
+    @code
+    {
+        [CascadingParameter]
+        internal Grid<TItem> Grid { get; set; } = default!;
+
+        [Parameter]
+        public GridColumn<TItem> Column { get; set; } = default!;
+
+        [Parameter]
+        public GridColumnFilterType ColumnFilterType { get; set; }
+
+        [Parameter]
+        public string ColumnTitel { get; set; } = string.Empty;
+
+        [Parameter]
+        public IEnumerable<string> Options { get; set; }
+            = Enumerable.Empty<string>();
+    }

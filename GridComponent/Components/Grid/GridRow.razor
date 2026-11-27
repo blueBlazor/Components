@@ -1,0 +1,13 @@
+﻿@typeparam TItem
+
+<tr role="row" class="grid-row"
+    @onclick="Click">
+    @foreach (var column in Grid.Columns.Where(x => x.Visible))
+    {
+        <GridCell
+            TItem="TItem"
+            Item="Item"
+            Column="column" />
+    }
+
+</tr>

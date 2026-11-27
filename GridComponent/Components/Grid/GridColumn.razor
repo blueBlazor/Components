@@ -1,0 +1,147 @@
+﻿@using System.Linq.Expressions
+@using GridComponent.Components.Grid.Helper
+@using System.Reflection
+@typeparam TItem
+
+@code
+{
+    [CascadingParameter]
+    internal Grid<TItem>? ParentGrid { get; set; }
+
+    [Parameter]
+    public Expression<Func<TItem, object>>? Field { get; set; }=default;
+
+    [Parameter]
+    public string? Title { get; set; }
+
+    [Parameter]
+    public bool Visible { get; set; } = true;
+
+    /////Weghalen naar Metadata GridField brengen//////// 
+     
+    [Parameter]
+    public bool Sortable { get; set; } = true;
+
+    [Parameter]
+    public bool Filterable { get; set; } = true;
+
+    [Parameter]
+    public bool Groupable { get; set; } = true;
+   
+    /////////////////////////////////////////////////
+    
+    [Parameter]
+    public bool Editable { get; set; } = true;
+
+    [Parameter]
+    public string? Width { get; set; } = "auto";
+
+    [Parameter]
+    public RenderFragment<TItem>? Template { get; set; }
+
+    [Parameter]
+    public RenderFragment<TItem>? EditTemplate { get; set; }
+
+    public GridFieldAttribute? Metadata { get; set; } = default!;
+
+
+
+    /// <summary>
+    /// Geeft de propertynaam terug, bijvoorbeeld "Id", "Name" of "Country".
+    /// </summary>
+    internal string? PropertyName
+    {
+        get
+        {
+            if (Field is null)
+                return null;
+
+            Expression expression = Field.Body;
+
+            // Omdat int/string/etc. door object gecast kunnen worden,
+            // kan de expression bijvoorbeeld Convert(x.Id) bevatten.
+            if (expression is UnaryExpression unary &&
+                unary.NodeType == ExpressionType.Convert)
+            {
+                expression = unary.Operand;
+            }
+
+            if (expression is MemberExpression member)
+            {
+                return member.Member.Name;
+            }
+
+            throw new InvalidOperationException(
+                $"Field moet een property van {typeof(TItem).Name} zijn.");
+        }
+    }
+
+
+    /// <summary>
+    /// Haalt de waarde van de geselecteerde property op.
+    /// </summary>
+    internal object? GetValue(TItem item)
+    {
+        if (Field == null)
+            return null;
+
+        return Field.Compile().Invoke(item);
+    }
+
+
+    /// <summary>
+    /// Zet de waarde van de geselecteerde property.
+    /// </summary>
+    internal void SetValue(TItem item, object? value)
+    {
+        var property = typeof(TItem).GetProperty(PropertyName);
+
+        if (property == null || !property.CanWrite)
+            return;
+
+        if (value == null)
+        {
+            if (!property.PropertyType.IsValueType ||
+                Nullable.GetUnderlyingType(property.PropertyType) != null)
+            {
+                property.SetValue(item, null);
+            }
+
+            return;
+        }
+
+        var targetType =
+            Nullable.GetUnderlyingType(property.PropertyType)
+            ?? property.PropertyType;
+
+        object convertedValue;
+
+        if (targetType.IsInstanceOfType(value))
+        {
+            convertedValue = value;
+        }
+        else
+        {
+            convertedValue = Convert.ChangeType(value, targetType);
+        }
+
+        property.SetValue(item, convertedValue);
+    }
+
+
+    protected override void OnInitialized()
+    {
+        var propertyName = PropertyName;
+
+        if (propertyName != null)
+        {
+            var property = typeof(TItem).GetProperty(propertyName);
+
+            Metadata = property?.GetCustomAttribute<GridFieldAttribute>();
+        }
+
+        ParentGrid?.RegisterColumn(this);
+
+
+    }
+}

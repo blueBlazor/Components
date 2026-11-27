@@ -1,0 +1,120 @@
+﻿@using MediaComponents.Media
+@using Microsoft.JSInterop
+@using GridComponent.Components.Carousel
+@inject IJSRuntime JS
+
+<audio @ref="_audioElement"
+       src="@Src"
+       preload="@Preload"
+       class="@Class"
+       muted="@Muted"
+       loop="@Loop"
+       controls="@Controls"
+       @attributes="AdditionalAttributes">
+
+    @foreach (var source in Sources)
+    {
+        <source src="@source.Src"
+                media="@source.Media"
+                type="@source.Type" />
+    }
+
+    @FallbackText
+</audio>
+
+@code {
+    private ElementReference _audioElement;
+    private bool _previousIsActive;
+
+    [CascadingParameter]
+    private CarouselSlide? ParentSlide { get; set; }
+
+    [Parameter]
+    public string? Src { get; set; }
+
+    [Parameter]
+    public string? Type { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<MediaSource> Sources { get; set; }
+        = Array.Empty<MediaSource>();
+
+    [Parameter]
+    public string Preload { get; set; } = "metadata";
+
+    [Parameter]
+    public bool Autoplay { get; set; }
+
+    [Parameter]
+    public bool Controls { get; set; } = true;
+
+    [Parameter]
+    public bool Loop { get; set; }
+
+    [Parameter]
+    public bool Muted { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string FallbackText { get; set; }
+        = "Je browser ondersteunt geen audio.";
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool IsInsideCarousel =>
+        ParentSlide is not null;
+
+    private bool IsActive =>
+        ParentSlide?.IsActive ?? Autoplay;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!IsInsideCarousel)
+        {
+            if (firstRender && Autoplay)
+            {
+                await Play();
+            }
+
+            return;
+        }
+
+        if (firstRender || IsActive != _previousIsActive)
+        {
+            _previousIsActive = IsActive;
+
+            if (IsActive)
+            {
+                await Play();
+            }
+            else
+            {
+                await Pause();
+            }
+        }
+    }
+
+    internal async Task Play()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.play",
+            _audioElement);
+    }
+
+    internal async Task Pause()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.pause",
+            _audioElement);
+    }
+
+    internal async Task Reset()
+    {
+        await JS.InvokeVoidAsync(
+            "mediaPlayback.reset",
+            _audioElement);
+    }
+}

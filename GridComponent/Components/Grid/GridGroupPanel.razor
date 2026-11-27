@@ -1,0 +1,31 @@
+﻿@typeparam TItem
+
+<div class="grid-group-panel"
+     @ondragover:preventDefault
+     @ondrop="Drop">
+
+    @if (!Grid.State.Groups.Any())
+    {
+        <span class="group-placeholder">
+            Sleep een kolom hierheen om te groeperen
+        </span>
+    }
+    else
+    {
+        @foreach (var group in Grid.State.Groups
+            .OrderBy(x => x.Order))
+        {
+            <span class="grid-group-chip">
+
+                @group.Field
+
+                <button @onclick="() => Remove(group.Field)">
+                    ×
+                </button>
+
+            </span>
+        }
+    }
+
+</div>
+

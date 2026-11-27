@@ -1,0 +1,58 @@
+﻿@using GridComponent.Components.Grid.States
+@typeparam TItem
+
+<form @onsubmit="Submit">
+
+    <select @bind="Operator">
+        <option value="@FilterOperator.Contains">
+            Bevat
+        </option>
+
+        <option value="@FilterOperator.Equals">
+            Is gelijk aan
+        </option>
+
+        <option value="@FilterOperator.NotEquals">
+            Is niet gelijk aan
+        </option>
+
+        <option value="@FilterOperator.StartsWith">
+            Begint met
+        </option>
+
+        <option value="@FilterOperator.EndsWith">
+            Eindigt met
+        </option>
+    </select>
+
+    <input type="text"
+           @bind="Value"
+           placeholder="Waarde..." />
+
+    <button type="submit">
+        Filter
+    </button>
+
+</form>
+
+@code {
+
+    [CascadingParameter]
+    internal Grid<TItem> Grid { get; set; } = default!;
+
+    [Parameter]
+    public GridColumn<TItem> Column { get; set; } = default!;
+
+    private FilterOperator Operator { get; set; }
+        = FilterOperator.Contains;
+
+    private string? Value { get; set; }
+
+    private async Task Submit()
+    {
+        await Grid.SetFilter(
+            Column,
+            Operator,
+            Value);
+    }
+}

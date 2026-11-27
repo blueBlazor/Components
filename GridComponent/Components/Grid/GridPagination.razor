@@ -1,0 +1,119 @@
+﻿@* @typeparam TItem
+
+<div class="grid-paginator">
+
+    <button type="button" @onclick="FirstPage" disabled="@IsFirstPage">
+        &lt;&lt;
+    </button>
+
+    <button type="button" @onclick="PreviousPage" disabled="@IsFirstPage">
+        &lt;
+    </button>
+
+    @foreach (int p in GetPages())
+    {
+        <button type="button" class="@(p == CurrentPage ? "active" : "")"  @onclick="() => SelectPage(p)">
+                @p
+        </button>
+    }
+
+    <button type="button" @onclick="NextPage" disabled="@IsLastPage">
+        &gt;
+    </button>
+
+    <button type="button" @onclick="LastPage" disabled="@IsLastPage">
+        &gt;&gt;
+    </button>
+
+    <select value="@CurrentPageSize" @onchange="OnPageSizeChanged">
+
+        @foreach (var size in ParentGrid.PageSizeList)
+        {
+            <option value="@size">@size</option>
+        }
+
+    </select>
+
+</div>
+
+@code {
+
+    [CascadingParameter]
+    public Grid<TItem> ParentGrid { get; set; } = default!;
+
+    private int CurrentPage =>
+        ParentGrid.State.Page;
+
+    private int CurrentPageSize =>
+        ParentGrid.State.PageSize;
+
+    private int TotalPages =>
+        ParentGrid.TotalPages;
+
+    private bool IsFirstPage =>
+        CurrentPage <= 1;
+
+    private bool IsLastPage =>
+        CurrentPage >= TotalPages;
+
+
+    private void SelectPage(int page)
+    {
+        ParentGrid.SetPage(page);
+    }
+
+
+    private void FirstPage()
+    {
+        ParentGrid.SetPage(1);
+    }
+
+
+    private void PreviousPage()
+    {
+        ParentGrid.SetPage(CurrentPage - 1);
+    }
+
+
+    private void NextPage()
+    {
+        ParentGrid.SetPage(CurrentPage + 1);
+    }
+
+
+    private void LastPage()
+    {
+        ParentGrid.SetPage(TotalPages);
+    }
+
+
+    private void OnPageSizeChanged(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var pageSize))
+            return;
+
+        ParentGrid.SetPageSize(pageSize);
+    }
+
+
+    private IEnumerable<int> GetPages()
+    {
+        const int maxPages = 5;
+
+        if (TotalPages <= maxPages)
+        {
+            return Enumerable.Range(1, TotalPages);
+        }
+
+        var start = Math.Max(1, CurrentPage - 2);
+        var end = Math.Min(TotalPages, start + maxPages - 1);
+
+        if (end - start + 1 < maxPages)
+        {
+            start = Math.Max(1, end - maxPages + 1);
+        }
+
+        return Enumerable.Range(start, end - start + 1);
+    }
+}
+ *@

@@ -1,0 +1,14 @@
+﻿@typeparam TItem
+
+@if (Column.EditTemplate != null)
+{
+    @Column.EditTemplate(Item)
+}
+else
+{
+    <input class="grid-edit-input"
+           value="@CurrentValue"
+           @onchange="ValueChanged"
+           @onkeydown="KeyDown"
+           autofocus />
+}

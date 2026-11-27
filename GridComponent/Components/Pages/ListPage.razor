@@ -1,0 +1,46 @@
+﻿@page "/list"
+@using GridComponent.Components.Grid
+@using GridComponent.Components.Grid.Events
+@using GridComponent.Components.List
+
+<DualList TItem="Product"
+          LeftItems="AvailableProducts"
+          RightItems="SelectedProducts"
+          LeftItemsChanged="OnAvailableProductsChanged"
+          RightItemsChanged="OnSelectedProductsChanged"
+          ItemText="product => product.Name"
+          IsOrdered="true" />
+
+@code {
+    private List<Customer> Customers = new()
+    {
+        new Customer { Id = 1, Name = "Jan Jansen",     Country = "Nederland", Age = 32 },
+        new Customer { Id = 2, Name = "Piet de Vries",  Country = "Nederland", Age = 45 },
+        new Customer { Id = 3, Name = "Anna Bakker",    Country = "Nederland", Age = 28 },
+        new Customer { Id = 4, Name = "John Smith",     Country = "Engeland",  Age = 39 },
+        new Customer { Id = 5, Name = "Emma Johnson",   Country = "Engeland",  Age = 26 },
+        new Customer { Id = 6, Name = "Hans Müller",    Country = "Duitsland", Age = 51 },
+        new Customer { Id = 7, Name = "Sophie Weber",   Country = "Duitsland", Age = 34 },
+        new Customer { Id = 8, Name = "Jean Dupont",    Country = "Frankrijk", Age = 42 },
+        new Customer { Id = 9, Name = "Maria Rossi",    Country = "Italië",    Age = 31 },
+        new Customer { Id = 10, Name = "Lucas Silva",   Country = "Portugal",  Age = 37 }
+    };
+
+    private void OnRowClick(GridRowClickEventArgs<Customer> e)
+    {
+        Console.WriteLine($"Rij aangeklikt: {e.Item.Name}");
+    }
+
+    private void OnCellClick(GridCellClickEventArgs<Customer> e)
+    {
+        Console.WriteLine($"Cel aangeklikt: {e.Item.Name}");
+    }
+
+    public class Customer
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public int Age { get; set; }
+    }
+}

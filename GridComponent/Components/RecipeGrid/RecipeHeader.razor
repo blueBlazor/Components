@@ -1,0 +1,14 @@
+﻿@typeparam TIngredient
+
+<div role="columnheader" class="recipe-header">
+
+    @foreach (RecipeColumn<TIngredient> column in ParentRecipe.Columns)
+    {
+        <div class="recipe-header-cell">
+            @column.Title
+        </div>
+    }
+
+</div>
+
+

@@ -1,0 +1,203 @@
+﻿<CascadingValue Value="this" IsFixed="true">
+
+    <div class="carousel @Class"
+         role="region"
+         aria-roledescription="carousel"
+         aria-label="@AriaLabel">
+
+        <div class="carousel__viewport">
+            <div class="carousel__track"
+                 style="@TrackStyle">
+
+                @ChildContent
+
+            </div>
+        </div>
+
+        @if (ShowNavigation && Slides.Count > 1)
+        {
+            <button type="button"
+                    class="carousel__previous"
+                    aria-label="Vorige slide"
+                    disabled="@(!Loop && CurrentIndex == 0)"
+                    @onclick="Previous">
+                ‹
+            </button>
+
+            <button type="button"
+                    class="carousel__next"
+                    aria-label="Volgende slide"
+                    disabled="@(!Loop && CurrentIndex == Slides.Count - 1)"
+                    @onclick="Next">
+                ›
+            </button>
+        }
+
+        @if (ShowIndicators && Slides.Count > 1)
+        {
+            <div class="carousel__indicators"
+                 role="tablist"
+                 aria-label="Carousel navigatie">
+
+                @for (var i = 0; i < Slides.Count; i++)
+                {
+                    var index = i;
+
+                    <button type="button"
+                            class="carousel__indicator @(index == CurrentIndex
+                                                        ? "carousel__indicator--active"
+                                                        : null)"
+                        role="tab"
+                        aria-selected="@(index == CurrentIndex)"
+                        aria-label="@($"Ga naar slide {index + 1}")"
+                        @onclick="() => GoTo(index)">
+                </button>
+            }
+        </div>
+                }
+
+    </div>
+
+</CascadingValue>
+
+@code {
+    internal List<CarouselSlide> Slides { get; } = [];
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public int CurrentIndex { get; set; }
+
+    [Parameter]
+    public bool Loop { get; set; } = true;
+
+    [Parameter]
+    public bool ShowNavigation { get; set; } = true;
+
+    [Parameter]
+    public bool ShowIndicators { get; set; } = true;
+
+    [Parameter]
+    public string AriaLabel { get; set; } = "Carousel";
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public EventCallback<int> CurrentIndexChanged { get; set; }
+
+    internal void Register(CarouselSlide slide)
+    {
+        if (!Slides.Contains(slide))
+        {
+            Slides.Add(slide);
+        }
+    }
+
+    internal void Unregister(CarouselSlide slide)
+    {
+        Slides.Remove(slide);
+    }
+
+    private string TrackStyle =>
+        $"transform: translateX(-{CurrentIndex * 100}%);";
+
+    private async Task Previous()
+    {
+        if (Slides.Count <= 1)
+        {
+            return;
+        }
+
+        var index = CurrentIndex - 1;
+
+        if (index < 0)
+        {
+            if (!Loop)
+            {
+                return;
+            }
+
+            index = Slides.Count - 1;
+        }
+
+        await GoTo(index);
+    }
+
+    private async Task Next()
+    {
+        if (Slides.Count <= 1)
+        {
+            return;
+        }
+
+        var index = CurrentIndex + 1;
+
+        if (index >= Slides.Count)
+        {
+            if (!Loop)
+            {
+                return;
+            }
+
+            index = 0;
+        }
+
+        await GoTo(index);
+    }
+
+    private async Task GoTo(int index)
+    {
+        if (index < 0 || index >= Slides.Count)
+        {
+            return;
+        }
+
+        CurrentIndex = index;
+
+        await CurrentIndexChanged.InvokeAsync(index);
+
+        StateHasChanged();
+    }
+}
+
+        @*
+            <Carousel>
+
+    <CarouselSlide>
+        <Image
+            Src="/images/showroom.webp"
+            Alt="Onze showroom" />
+    </CarouselSlide>
+
+    <CarouselSlide>
+        <Video
+            Src="/videos/showroom.mp4"
+            Type="video/mp4"
+            Poster="/images/showroom-poster.webp"
+            Autoplay="true"
+            Muted="true"
+            Loop="true"
+            PlaysInline="true" />
+    </CarouselSlide>
+
+    <CarouselSlide>
+        <Image
+            Src="/images/team.webp"
+            Alt="Ons team" />
+    </CarouselSlide>
+
+    <CarouselSlide>
+        <Video
+            Src="/videos/production.mp4"
+            Type="video/mp4"
+            Poster="/images/production-poster.webp"
+            Autoplay="true"
+            Muted="true"
+            Loop="true"
+            PlaysInline="true" />
+    </CarouselSlide>
+
+</Carousel>
+        *@

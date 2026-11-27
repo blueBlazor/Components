@@ -1,0 +1,23 @@
+﻿@typeparam TItem
+
+<tr role="rowgroup"  class="grid-group-header">
+
+    <td colspan="@Grid.Columns.Count">
+
+        <strong>
+            @Group.Field:
+            @Group.Key
+        </strong>
+
+    </td>
+
+</tr>
+
+@if (Group.Children.Any())
+{
+    @foreach (var child in Group.Children)
+    {
+        <GridGroupHeader TItem="TItem" Group="child" />
+    }
+}
+

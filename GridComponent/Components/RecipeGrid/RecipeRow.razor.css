@@ -1,0 +1,122 @@
+/* CSS for RecipeRow component */
+.recipe-row {
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* Summary */
+
+.recipe-summary {
+    display: grid;
+    grid-template-columns: repeat( var(--recipe-columns), minmax(0, 1fr) );
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+}
+
+    .recipe-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .recipe-summary::marker {
+        display: none;
+    }
+
+
+/* Cells */
+
+.recipe-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+
+/* Expand icon */
+
+.recipe-expand-icon {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid currentColor;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.recipe-row[open] .recipe-expand-icon {
+    transform: rotate(90deg);
+}
+
+
+/* Details */
+
+.recipe-details {
+    padding: 16px 16px 20px 40px;
+    background: #fafafa;
+}
+
+
+/* Description */
+
+.recipe-description {
+    margin-bottom: 20px;
+}
+
+    .recipe-description p {
+        margin: 6px 0 0;
+    }
+
+
+/* Allergies */
+
+.recipe-allergies {
+    margin-top: 12px;
+}
+
+.allergy-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.allergy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.allergy-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.allergy-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.allergy-name {
+    font-weight: 600;
+}
+
+.allergy-type {
+    font-size: 0.85rem;
+}
+
+    .allergy-type.containing {
+        color: #c62828;
+    }
+
+    .allergy-type.traces {
+        color: #ef6c00;
+    }
+
+.no-allergies {
+    display: inline-block;
+    margin-top: 8px;
+    color: #666;
+}

@@ -1,0 +1,52 @@
+﻿@using System.Linq.Expressions
+@typeparam TIngredient
+
+@code {
+
+    [CascadingParameter]
+    internal RecipeGrid<TIngredient>? ParentRecipe { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public Expression<Func<TIngredient, object>>? Field { get; set; }
+
+    [Parameter]
+    public Expression<Func<TIngredient,object>>? ProgressValue { get; set; }
+
+    internal Func<TIngredient, object?>? ValueGetter { get; private set; }
+
+    internal string FieldName
+    {
+        get
+        {
+            if (Field?.Body is MemberExpression member)
+                return member.Member.Name;
+
+            if (Field?.Body is UnaryExpression unary &&
+                unary.Operand is MemberExpression unaryMember)
+                return unaryMember.Member.Name;
+
+            return string.Empty;
+        }
+    }
+
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        if (Field is not null)
+        {
+            ValueGetter = Field.Compile();
+        }
+
+        ParentRecipe?.RegisterColumn(this);
+    }
+
+    internal object? GetValue(TIngredient item)
+    {
+        return ValueGetter?.Invoke(item);
+    }
+}

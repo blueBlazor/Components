@@ -1,0 +1,60 @@
+﻿@using MediaComponents.Media
+<picture>
+    @foreach (var source in Sources)
+    {
+        <source srcset="@source.SrcSet"
+                media="@source.Media"
+                type="@source.Type" />
+    }
+
+    <img src="@Src"
+         alt="@Alt"
+         width="@Width"
+         height="@Height"
+         loading="@Loading"
+         sizes="@Sizes"
+         class="@Class" />
+</picture>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Src { get; set; } = string.Empty;
+
+    [Parameter]
+    public string Alt { get; set; } = string.Empty;
+
+    [Parameter]
+    public IReadOnlyList<MediaSource> Sources { get; set; }
+        = Array.Empty<MediaSource>();
+
+    [Parameter]
+    public string? Sizes { get; set; }
+
+    [Parameter]
+    public int? Width { get; set; }
+
+    [Parameter]
+    public int? Height { get; set; }
+
+    [Parameter]
+    public string Loading { get; set; } = "lazy";
+
+    [Parameter]
+    public string? Class { get; set; }
+}
+@*<Image
+    Src="/images/hero-mobile.webp"
+    Alt="Onze showroom"
+    Sources="new[]
+    {
+        new MediaSource
+        {
+            SrcSet = "/images/hero-tablet.webp",
+            Media = "(min-width: 768px)"
+        },
+        new MediaSource
+        {
+            SrcSet = "/images/hero-desktop.webp",
+            Media = "(min-width: 1200px)"
+        }
+    }" />*@

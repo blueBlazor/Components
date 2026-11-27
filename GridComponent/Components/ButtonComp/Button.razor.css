@@ -1,0 +1,221 @@
+.app-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+    .app-button:not(:disabled):active {
+        transform: scale(0.98);
+    }
+
+    .app-button:disabled {
+        cursor: default;
+    }
+
+
+/* =========================================
+   CONTENT
+   ========================================= */
+
+.app-button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+}
+
+.app-button-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.app-button-text {
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   SHAPES
+   ========================================= */
+
+.app-button-rounded {
+    border-radius: 8px;
+}
+
+.app-button-pill {
+    border-radius: 999px;
+}
+
+.app-button-square {
+    border-radius: 0;
+}
+
+.app-button-round {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   ICON ONLY
+   ========================================= */
+
+.app-button-icon-only {
+    padding: 0;
+}
+
+
+/* =========================================
+   BUTTON TYPES
+   ========================================= */
+
+.app-button-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+    .app-button-primary:not(:disabled):hover {
+        background: #1d4ed8;
+    }
+
+
+.app-button-secondary {
+    background: var(--color-secondary);
+    color: #111827;
+}
+
+    .app-button-secondary:not(:disabled):hover {
+        background: #d1d5db;
+    }
+
+.app-button-tertiairy {
+    background: var(--color-tertiairy);
+    color: #111827;
+}
+
+    .app-button-tertiairy:not(:disabled):hover {
+        background: #d1883b;
+    }
+
+
+.app-button-danger {
+    background: #dc2626;
+    color: white;
+}
+
+    .app-button-danger:not(:disabled):hover {
+        background: #b91c1c;
+    }
+
+
+.app-button-success {
+    background: #16a34a;
+    color: white;
+}
+
+    .app-button-success:not(:disabled):hover {
+        background: #15803d;
+    }
+
+
+.app-button-ghost {
+    background: transparent;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+    .app-button-ghost:not(:disabled):hover {
+        background: #f3f4f6;
+    }
+
+
+/* =========================================
+   DISABLED
+   ========================================= */
+
+.app-button:disabled:not(.app-button-loading) {
+    opacity: 0.5;
+}
+
+
+/* =========================================
+   LOADING
+   ========================================= */
+
+.app-button-loading {
+    cursor: wait;
+    /*
+       De volledige button wordt wat transparanter.
+       De overlay ligt daar bovenop.
+    */
+    opacity: 0.55;
+}
+
+
+/*
+   Overlay vult exact de volledige button.
+*/
+.app-button-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+
+/*
+   Spinner
+*/
+.app-button-spinner {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: app-button-spin 0.7s linear infinite;
+}
+
+
+.app-button-loading-text {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/*
+   Animatie
+*/
+@keyframes app-button-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

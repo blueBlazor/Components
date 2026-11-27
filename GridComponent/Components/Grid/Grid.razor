@@ -1,0 +1,62 @@
+﻿@typeparam TItem
+
+    <CascadingValue Value="this" IsFixed="true">
+
+        @ChildContent
+        @if (ShowGroupPanel)
+        {
+            <GridGroupPanel TItem="TItem" />
+        }
+
+        @if (ShowFilterRow)
+        {
+            <GridFilterRow TItem="TItem" />
+        }
+        <GridExportHeader TItem="TItem" />
+        <table role="table" class="grid-table">
+
+            <thead role="columnheader">
+                <GridHeader TItem="TItem" />
+            </thead>
+
+            <tbody>
+
+                @if (State.Groups.Count > 0)
+                {
+                    @foreach (var group in GroupedData)
+                    {
+                        <GridGroupHeader TItem="TItem" Group="group" />
+
+                        @foreach (var item in group.Items)
+                        {
+                            <GridRow TItem="TItem" Item="item" />
+                        }
+                    }
+                }
+                else if (EnableVirtualization)
+                {
+                    <Virtualize TItem="TItem" Items="VisibleData.ToList()" Context="item" SpacerElement="tr">
+
+                        <GridRow TItem="TItem" Item="item" />
+
+                    </Virtualize>
+                }
+                else
+                {
+                    @foreach (var item in VisibleData)
+                    {
+                        <GridRow TItem="TItem" Item="item" />
+
+
+                    }
+
+                }
+
+            </tbody>
+
+        </table>
+        <GridPagination TItem="TItem"/>
+
+    </CascadingValue>
+
+

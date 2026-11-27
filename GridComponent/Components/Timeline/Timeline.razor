@@ -1,0 +1,16 @@
+﻿@typeparam TPeriod
+<h3>Timeline</h3>
+<div>
+
+</div>
+
+@code {
+    [Parameter]
+    public string Titel { get; set; }
+    [Parameter]
+    public IEnumerable<TPeriod> Data { get; set; }
+    [Parameter]
+    public int PrimaryTick { get; set; }
+    [Parameter]
+    public int SecondaryTick { get; set; }
+}

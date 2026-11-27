@@ -1,0 +1,23 @@
+﻿@using GridComponent.Components.StepperProgress.State
+
+@typeparam TStep
+<h3>Stepper</h3>
+<CascadingValue Value="this">
+    <div class="stepper">
+       @ChildContent
+    </div>
+</CascadingValue>
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public bool AutomaticControl { get; set; } = false;
+
+    internal StepperState<TStep> State { get; set; } = new();
+    internal List<StepperStep<TStep>> Steps
+        => State.Steps;
+
+    internal decimal Length { get; set; }
+    internal bool OpenSettingsModal { get; set; }
+}
